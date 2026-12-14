@@ -64,21 +64,6 @@ pytest
 
 `input/` and `output/` are only a convention for keeping files tidy. The command accepts any paths, and `-o` still defaults to `out`.
 
-## Try it
-
-```bash
-pdf2epub input/sample.pdf -p profiles/example.toml -o output/
-```
-
-This reads the synthetic demo PDF with the example profile and writes `output/Harbour-Almanac.epub` (the `out_name` in the example profile), then prints the checks. All of them should say PASS. The committed `output/sample.epub` is the same conversion saved under another name. When the converter's output changes, regenerate it:
-
-```bash
-pdf2epub input/sample.pdf -p profiles/example.toml -o output/
-mv output/Harbour-Almanac.epub output/sample.epub
-```
-
-`input/sample.pdf` can be rebuilt with `python tests/helpers.py input/sample.pdf` (needs reportlab).
-
 ## Writing a profile
 
 Copy `profiles/example.toml`, rename it and edit it. Every key is optional and the comments in that file explain each one. Keys that are not in the list are rejected with an error. A profile for a real book that you do not want to publish can be named `profiles/<name>.local.toml`: git ignores `profiles/*.local.toml`.
@@ -104,6 +89,21 @@ What it measures from text statistics:
 | `skip_pages` | an early page titled "Contents" |
 
 It also lists heading-size candidates as comments. Judgement calls (`heading_fonts`, `eyebrow_re`, `h3_labels`, figures, `expected_nav`) stay manual. The draft is a starting point: review it, convert, look at the EPUB, adjust.
+
+## Try it
+
+```bash
+pdf2epub input/sample.pdf -p profiles/example.toml -o output/
+```
+
+This reads the synthetic demo PDF with the example profile and writes `output/Harbour-Almanac.epub` (the `out_name` in the example profile), then prints the checks. All of them should say PASS. The committed `output/sample.epub` is the same conversion saved under another name. When the converter's output changes, regenerate it:
+
+```bash
+pdf2epub input/sample.pdf -p profiles/example.toml -o output/
+mv output/Harbour-Almanac.epub output/sample.epub
+```
+
+`input/sample.pdf` can be rebuilt with `python tests/helpers.py input/sample.pdf` (needs reportlab).
 
 ## Tests
 
