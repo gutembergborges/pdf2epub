@@ -113,6 +113,16 @@ python3 -m unittest discover -s tests -v
 
 The tests use only `unittest` and temporary directories; they never write into `input/` or `output/`. They are skipped, with a message, when reportlab or `pdftoppm` is missing.
 
+### Check the EPUB on your computer
+
+pdf2epub already checks every EPUB it writes. To see the result yourself, quickly or without a Kindle, open it in one of these free tools:
+
+| Tool | Runs on | Use it to |
+|---|---|---|
+| [Kindle Previewer](https://kdp.amazon.com/en_US/help/topic/G202131170) (Amazon) | Windows 10+, macOS 12+ | See the book as a Kindle e-reader, Fire tablet or Kindle app shows it. Closest to the real target, so try it first. |
+| [Thorium Reader](https://www.edrlab.org/software/thorium-reader/) (EDRLab) | Windows, macOS, Linux | Read the EPUB 3 in a standards-based reader and click through the table of contents. Use it on Linux, where Kindle Previewer does not run. |
+| [EPUBCheck](https://www.w3.org/publishing/epubcheck/) (W3C) | Any system with Java | Validate the file against the EPUB specification: `java -jar epubcheck.jar output/<book>.epub`. It reports errors; it does not display the book. |
+
 ## Folders and git
 
 - `input/` holds the PDFs to convert and `output/` receives the EPUBs.
