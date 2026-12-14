@@ -13,6 +13,35 @@ No real books are included. The only tracked files in `input/` and `output/` are
   - Debian/Ubuntu: `sudo apt install poppler-utils`
   - Windows: install the poppler binaries and put their `bin` folder on the `PATH`
 
+## Virtual environment
+
+Install the project inside a virtual environment, so `pip`, `pdf2epub` and `pytest` use this project's packages and not the system Python's. The folder `.venv/` is already ignored by git.
+
+### Create it (once)
+
+From the repository root:
+
+```bash
+python3 -m venv .venv
+```
+
+On Windows, use `py -3 -m venv .venv`.
+
+### Activate it (in every new terminal)
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
+
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+
+# Windows (Command Prompt)
+.venv\Scripts\activate.bat
+```
+
+The prompt now starts with `(.venv)`, and `python -m pip --version` shows a path inside `.venv`. Run `deactivate` to leave it.
+
 ## Install
 
 ```bash
