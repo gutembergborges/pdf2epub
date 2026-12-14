@@ -16,7 +16,7 @@ classifiers = [
 dependencies = ["pdfminer.six"]
 
 [project.optional-dependencies]
-dev = ["reportlab"]
+dev = ["reportlab", "pytest"]
 
 [project.scripts]
 pdf2epub = "pdf2epub.cli:main"

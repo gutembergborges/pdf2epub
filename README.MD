@@ -49,7 +49,7 @@ pip install -e .
 ```
 
 ### Development
-Add `[dev]` (`pip install -e ".[dev]"`) to also install reportlab, which the tests and the demo files use. Without installing, `pip install -r requirements.txt` gets the one runtime dependency and `python -m pdf2epub` works with `PYTHONPATH=src`.
+Add `[dev]` (`pip install -e ".[dev]"`) to also install pytest and reportlab, which the tests and the demo files use. Run `pytest` with the venv active, so it uses the venv's Python: a `pytest` installed elsewhere cannot see reportlab and skips 5 tests. Without installing, `pip install -r requirements.txt` gets the one runtime dependency and `python -m pdf2epub` works with `PYTHONPATH=src`.
 
 ```bash
 pip install -e ".[dev]"
