@@ -113,6 +113,14 @@ mv output/Harbour-Almanac.epub output/sample.epub
 python3 -m unittest discover -s tests -v
 ```
 
+or, with the venv active and the dev extra installed:
+
+```bash
+pytest
+```
+
+The tests are written with `unittest`, which is all they need. `pytest` is only an optional, friendlier runner for the same tests, so both commands run the same 23 tests and give the same result.
+
 The tests use only `unittest` and temporary directories; they never write into `input/` or `output/`. They are skipped, with a message, when reportlab or `pdftoppm` is missing.
 
 ### Check the EPUB on your computer
