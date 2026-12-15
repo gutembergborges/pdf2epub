@@ -49,10 +49,11 @@ pip install -e .
 ```
 
 ### Development
-Add `[dev]` (`pip install -e ".[dev]"`) to also install pytest and reportlab, which the tests and the demo files use. Run `pytest` with the venv active, so it uses the venv's Python: a `pytest` installed elsewhere cannot see reportlab and skips 5 tests. Without installing, `pip install -r requirements.txt` gets the one runtime dependency and `python -m pdf2epub` works with `PYTHONPATH=src`.
+Add `[dev]` (`pip install -e ".[dev]"`) to also install pytest and reportlab, which the tests and the demo files use. Run `pytest` with the venv active, so it uses the venv's Python: a `pytest` installed elsewhere cannot see reportlab and skips 5 tests, so you can use the `hash -r` command to guarantee the .venv `pytest` use. Without installing, `pip install -r requirements.txt` gets the one runtime dependency and `python -m pdf2epub` works with `PYTHONPATH=src`.
 
 ```bash
 pip install -e ".[dev]"
+hash -r
 pytest
 ```
 
@@ -75,6 +76,7 @@ Copy `profiles/example.toml`, rename it and edit it. Every key is optional and t
 ```bash
 pdf2epub-profile input/book.pdf                       # -> profiles/book.local.toml (ignored by git)
 pdf2epub-profile input/book.pdf -o draft.toml --force # custom path, overwrite if it exists
+pdf2epub-profile input/book.pdf -o profiles/book.toml # to create in profiles folder
 pdf2epub input/book.pdf -p profiles/book.local.toml -o output/
 ```
 
