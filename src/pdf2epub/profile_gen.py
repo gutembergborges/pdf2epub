@@ -205,14 +205,21 @@ def main(argv=None):
     if os.path.exists(out) and not a.force:
         sys.exit(f"{out} exists; use --force to overwrite it")
 
+    from pdfminer.psparser import PSException
     from .extract import extract
     from .profile import load_profile
     load_profile(None, a.pdf)                 # neutral defaults for extraction
-    pages, _ = extract(a.pdf)
+    try:
+        pages, _ = extract(a.pdf)
+    except PSException as e:                  # pdfminer's base error: not a PDF, or a broken one
+        sys.exit(f"cannot read {a.pdf} as a PDF: {e}")
     text = render(analyze(pages), os.path.basename(a.pdf))
-    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-    with open(out, "w", encoding="utf-8") as fh:
-        fh.write(text)
+    try:
+        os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+        with open(out, "w", encoding="utf-8") as fh:
+            fh.write(text)
+    except OSError as e:
+        sys.exit(f"cannot write {out}: {e.strerror}")
     print("wrote", out)
 
 

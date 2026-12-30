@@ -135,13 +135,41 @@ class Cli(unittest.TestCase):
             pdf, out = Path(tmp) / "a.pdf", Path(tmp) / "a.toml"
             pdf.write_bytes(b"%PDF-1.4")
             out.write_text("keep me")
-            with self.assertRaises(SystemExit):
+            with self.assertRaises(SystemExit) as cm:
                 pg.main([str(pdf), "-o", str(out)])
+            self.assertIn("exists; use --force", str(cm.exception.code))
             self.assertEqual(out.read_text(), "keep me")
 
     def test_missing_pdf(self):
-        with self.assertRaises(SystemExit):
+        with self.assertRaises(SystemExit) as cm:
             pg.main(["/no/such/file.pdf"])
+        self.assertEqual(str(cm.exception.code), "not a file: /no/such/file.pdf")
+
+    def test_directory_is_not_a_pdf(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(SystemExit) as cm:
+                pg.main([tmp])
+            self.assertEqual(str(cm.exception.code), f"not a file: {tmp}")
+
+    def test_unreadable_pdf(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf, out = Path(tmp) / "fake.pdf", Path(tmp) / "fake.toml"
+            pdf.write_text("this is not a PDF")
+            with self.assertRaises(SystemExit) as cm:
+                pg.main([str(pdf), "-o", str(out)])
+            self.assertIn(f"cannot read {pdf} as a PDF", str(cm.exception.code))
+            self.assertFalse(out.exists())
+
+    @unittest.skipUnless(helpers.HAVE_REPORTLAB, "reportlab is not installed (pip install -e .[dev])")
+    def test_unwritable_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf, blocker = Path(tmp) / "mini.pdf", Path(tmp) / "blocker"
+            helpers.build_mini_pdf(pdf)
+            blocker.write_text("a file, so it can't be a folder")
+            out = blocker / "mini.toml"
+            with self.assertRaises(SystemExit) as cm:
+                pg.main([str(pdf), "-o", str(out)])
+            self.assertIn(f"cannot write {out}", str(cm.exception.code))
 
     @unittest.skipUnless(helpers.HAVE_REPORTLAB, "reportlab is not installed (pip install -e .[dev])")
     def test_end_to_end_on_synthetic_pdf(self):

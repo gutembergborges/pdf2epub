@@ -49,7 +49,7 @@ pip install -e .
 ```
 
 ### Development
-Add `[dev]` (`pip install -e ".[dev]"`) to also install pytest and reportlab, which the tests and the demo files use. Run `pytest` with the venv active, so it uses the venv's Python: a `pytest` installed elsewhere cannot see reportlab and skips 5 tests, so you can use the `hash -r` command to guarantee the .venv `pytest` use. Without installing, `pip install -r requirements.txt` gets the one runtime dependency and `python -m pdf2epub` works with `PYTHONPATH=src`.
+Add `[dev]` (`pip install -e ".[dev]"`) to also install pytest and reportlab, which the tests and the demo files use. Run `pytest` with the venv active, so it uses the venv's Python: a `pytest` installed elsewhere cannot see reportlab and skips 6 tests, so you can use the `hash -r` command to guarantee the .venv `pytest` use. Without installing, `pip install -r requirements.txt` gets the one runtime dependency and `python -m pdf2epub` works with `PYTHONPATH=src`.
 
 ```bash
 pip install -e ".[dev]"
@@ -119,7 +119,7 @@ or, with the venv active and the dev extra installed:
 pytest
 ```
 
-The tests are written with `unittest`, which is all they need. `pytest` is only an optional, friendlier runner for the same tests, so both commands run the same 23 tests and give the same result.
+The tests are written with `unittest`, which is all they need. `pytest` is only an optional, friendlier runner for the same tests, so both commands run the same 26 tests and give the same result.
 
 The tests use only `unittest` and temporary directories; they never write into `input/` or `output/`. They are skipped, with a message, when reportlab or `pdftoppm` is missing.
 
