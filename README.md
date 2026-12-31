@@ -75,7 +75,7 @@ Copy `profiles/example.toml`, rename it and edit it. Every key is optional and t
 
 ```bash
 pdf2epub-profile input/book.pdf                       # -> profiles/book.local.toml (ignored by git)
-pdf2epub-profile input/book.pdf -o draft.toml --force # custom path, overwrite if it exists
+pdf2epub-profile input/book.pdf -o profiles/draft.local.toml --force # custom path, overwrite if it exists
 pdf2epub-profile input/book.pdf -o profiles/book.local.toml # same as the default
 pdf2epub input/book.pdf -p profiles/book.local.toml -o output/
 ```

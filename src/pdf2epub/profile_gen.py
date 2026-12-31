@@ -6,7 +6,7 @@ two-column pages, code size, contents page) and leaves the judgement calls
 (eyebrows, h3 labels, figures, expected_nav) as commented hints.
 
 Usage:  pdf2epub-profile book.pdf                 -> profiles/<book>.local.toml
-        pdf2epub-profile book.pdf -o draft.toml --force
+        pdf2epub-profile book.pdf -o profiles/draft.local.toml --force
 
 The analysis works on the segments produced by extract.extract(), so it can be
 unit-tested with plain dicts and no PDF at all (see tests/test_profile_gen.py).
