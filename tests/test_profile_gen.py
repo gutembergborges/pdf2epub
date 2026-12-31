@@ -123,6 +123,13 @@ class Render(unittest.TestCase):
         self.assertTrue(any(re.match(r, "42") for r in data["footer_res"]))
         self.assertTrue(any(re.match(r, "Almanac's Guide") for r in data["footer_res"]))
 
+    def test_control_characters_in_footer_text_stay_valid_toml(self):
+        import re
+        pattern = pg._footer_pattern("Page\x0c 12")
+        value = tomllib.loads("x = " + pg._toml_str(pattern))["x"]
+        self.assertEqual(value, pattern)
+        self.assertTrue(re.match(value, "Page\x0c 7"))
+
     def test_empty_analysis_still_renders(self):
         data = tomllib.loads(pg.render(pg.analyze([body_page(1)]), "book.pdf"))
         self.assertEqual(data["skip_pages"], [])

@@ -140,11 +140,15 @@ def analyze(pages):
                 skip_pages=contents_pages(pages))
 
 
+_CTRL = re.compile(r"[\x00-\x08\x0a-\x1f\x7f]")   # control chars TOML strings can't hold raw (tab is fine)
+
+
 def _toml_str(s):
     """A TOML string: literal ('...') when possible, so regex backslashes stay readable."""
-    if "'" not in s and "\n" not in s:
+    if "'" not in s and not _CTRL.search(s):
         return "'" + s + "'"
-    return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
+    body = s.replace("\\", "\\\\").replace('"', '\\"')
+    return '"' + _CTRL.sub(lambda m: "\\u%04x" % ord(m.group()), body) + '"'
 
 
 def _toml_list(xs):
